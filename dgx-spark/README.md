@@ -41,7 +41,7 @@ Everything installs under `RECIPE_HOME` (default `~/hy41-flash-rexl3`): the bina
 
 | Setting | Default | Note |
 |---|---|---|
-| `VARIANT` | `base` | `base` (`Hy4.1-Flash-SAGE-REXL3-5.36bpw`) or `defused` (`Hy4.1-Flash-DEFUSED-SAGE-REXL3-5.36bpw`) |
+| `VARIANT` | `base` | `base` ([`Hy4.1-Flash-SAGE-REXL3-5.36bpw`](https://huggingface.co/vcruz305/Hy4.1-Flash-SAGE-REXL3-5.36bpw)) or `defused` ([`Hy4.1-Flash-DEFUSED-SAGE-REXL3-5.36bpw`](https://huggingface.co/vcruz305/Hy4.1-Flash-DEFUSED-SAGE-REXL3-5.36bpw)) |
 | `SLOTS` | `4` | concurrent decode slots at `262K` (set `SLOTS=1` when `MAX_MODEL_LEN=1048576`) |
 | `MAX_MODEL_LEN` | `262144` | per-request context window (`1048576` also fits on 1× DGX Spark with `SLOTS=1`) |
 | `PREFILL_CHUNK` | `auto` | omits `--prefill-chunk` so Hy4.1's auto-ladder admits `8192` on DGX Spark (or explicit `512..4096`) |
@@ -136,8 +136,10 @@ The `4K` and `8K` unique-nonce numeric logs hit cold NVMe Engram lookups; on nat
 
 | Component | Pin |
 |---|---|
-| Target pack — base (default) | `vcruz305/Hy4.1-Flash-SAGE-REXL3-5.36bpw` @ `921925b965d74e1c7dd45884b8a6025f1fc1673c` |
-| Target pack — `DEFUSED` | `vcruz305/Hy4.1-Flash-DEFUSED-SAGE-REXL3-5.36bpw` @ `5dc134a121439231ef2b96b6cf672694e000b525` |
+| Target pack — base (default) | [`vcruz305/Hy4.1-Flash-SAGE-REXL3-5.36bpw`](https://huggingface.co/vcruz305/Hy4.1-Flash-SAGE-REXL3-5.36bpw) @ `921925b965d74e1c7dd45884b8a6025f1fc1673c` |
+| Target pack — `DEFUSED` | [`vcruz305/Hy4.1-Flash-DEFUSED-SAGE-REXL3-5.36bpw`](https://huggingface.co/vcruz305/Hy4.1-Flash-DEFUSED-SAGE-REXL3-5.36bpw) @ `5dc134a121439231ef2b96b6cf672694e000b525` |
+| Upstream `DEFUSED` BF16 reference | [`vcruz305/Hy4.1-Flash-DEFUSED`](https://huggingface.co/vcruz305/Hy4.1-Flash-DEFUSED) |
+| Upstream base model | [`tencent/Hy4.1-flash`](https://huggingface.co/tencent/Hy4.1-flash) @ `0db369642c550cab91645d0c4a6bc1739da2ac0c` |
 | REXL3 engine | `REXL3/REXL3` [PR `#266`](https://github.com/REXL3/REXL3/pull/266) (`engine/hy4-1-flash`), commit `6f3300ecc8eb73c6534b8489d82be5a3fc588323` (`rexl3-serve 0.1.5`, `sm_121`, `nvcc 13.0.88`, `rustc 1.89.0`) |
 | Host | Ubuntu 24.04.5 LTS (`7.0.0-1019-nvidia` aarch64), NVIDIA DGX Spark (GB10, `sm_121`, 121.68 GiB unified, driver `580.178.04`) |
 

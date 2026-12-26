@@ -2,7 +2,7 @@
 
 [![Follow @vic305 on X](https://img.shields.io/badge/Follow-%40vic305-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/vic305)
 
-Serving recipe for **Hy4.1-Flash** (`tencent/Hy4.1-flash`) quantized with **SAGE** to EXL3 / REXL3 — **`5.36 bpw`** (standard **base** and **DEFUSED**) for one NVIDIA DGX Spark (`121.68 GiB` unified memory) — served by **`rexl3-serve`** built from [REXL3 PR `#266`](https://github.com/REXL3/REXL3/pull/266) (`engine/hy4-1-flash`, commit `6f3300ec`) with built-in **5-layer DFly2.1 7-step speculative decoding** (`--spec auto`), **Q4 compressed sparse MLA KV cache**, **8192-row shared-pool aliased prefill**, **NVMe-streamed Engram tables**, **segmented CUDA decode graphs**, and **host-RAM prefix caching**. One folder per hardware setup; each folder is self-contained and its README carries the settings and numbers for that setup.
+Serving recipe for **Hy4.1-Flash** ([`tencent/Hy4.1-flash`](https://huggingface.co/tencent/Hy4.1-flash)) quantized with **SAGE** to EXL3 / REXL3 — **`5.36 bpw`** (standard [**base**](https://huggingface.co/vcruz305/Hy4.1-Flash-SAGE-REXL3-5.36bpw) and [**DEFUSED**](https://huggingface.co/vcruz305/Hy4.1-Flash-DEFUSED-SAGE-REXL3-5.36bpw)) for one NVIDIA DGX Spark (`121.68 GiB` unified memory) — served by **`rexl3-serve`** built from [REXL3 PR `#266`](https://github.com/REXL3/REXL3/pull/266) (`engine/hy4-1-flash`, commit `6f3300ec`) with built-in **5-layer DFly2.1 7-step speculative decoding** (`--spec auto`), **Q4 compressed sparse MLA KV cache**, **8192-row shared-pool aliased prefill**, **NVMe-streamed Engram tables**, **segmented CUDA decode graphs**, and **host-RAM prefix caching**. One folder per hardware setup; each folder is self-contained and its README carries the settings and numbers for that setup.
 
 ## Required repositories and model links
 
@@ -11,6 +11,7 @@ Serving recipe for **Hy4.1-Flash** (`tencent/Hy4.1-flash`) quantized with **SAGE
 | Runtime engine (`REXL3`) | <https://github.com/REXL3/REXL3/pull/266> | PR `#266` (`engine/hy4-1-flash`), commit `6f3300ecc8eb73c6534b8489d82be5a3fc588323` |
 | Target pack, base `5.36 bpw` (`1× DGX Spark`, default) | <https://huggingface.co/vcruz305/Hy4.1-Flash-SAGE-REXL3-5.36bpw> | revision `921925b965d74e1c7dd45884b8a6025f1fc1673c` |
 | Target pack, `DEFUSED` `5.36 bpw` (`1× DGX Spark`) | <https://huggingface.co/vcruz305/Hy4.1-Flash-DEFUSED-SAGE-REXL3-5.36bpw> | revision `5dc134a121439231ef2b96b6cf672694e000b525` |
+| Upstream `DEFUSED` BF16 reference | <https://huggingface.co/vcruz305/Hy4.1-Flash-DEFUSED> | — |
 | Upstream base model | <https://huggingface.co/tencent/Hy4.1-flash> | revision `0db369642c550cab91645d0c4a6bc1739da2ac0c` |
 
 ## Status
